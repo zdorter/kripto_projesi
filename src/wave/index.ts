@@ -174,6 +174,277 @@ export type {
   ScenarioInterpretationStatus,
 } from "./market-structure/market-structure-scenario-interpretation-types";
 export {
+  buildMarketStructureMarketLocationContext,
+  MARKET_STRUCTURE_MARKET_LOCATION_RULE_ID,
+  MARKET_STRUCTURE_MARKET_LOCATION_SCHEMA_VERSION,
+} from "./market-structure/market-structure-market-location";
+export {
+  assertNoForbiddenMarketLocationKeys,
+  assertNoForbiddenMarketLocationTokens,
+} from "./market-structure/market-structure-market-location-forbidden";
+export type {
+  BuildMarketStructureMarketLocationContextInput,
+  MarketLocationClassification,
+  MarketLocationComparisonRelationship,
+  MarketLocationReferenceLevel,
+  MarketLocationTimeframeLeg,
+  MarketStructureMarketLocationContext,
+} from "./market-structure/market-structure-market-location-types";
+export {
+  buildMarketStructureDecisionContext,
+  formatDecisionRequiredTransitionLine,
+} from "./market-structure/market-structure-decision-context";
+export {
+  MARKET_STRUCTURE_DECISION_CONTEXT_RULE_ID,
+  MARKET_STRUCTURE_DECISION_CONTEXT_SCHEMA_VERSION,
+} from "./market-structure/market-structure-decision-context-types";
+export {
+  assertNoForbiddenDecisionContextKeys,
+  assertNoForbiddenDecisionContextTokens,
+} from "./market-structure/market-structure-decision-context-forbidden";
+export type {
+  BuildMarketStructureDecisionContextInput,
+  MarketStructureDecisionContext,
+} from "./market-structure/market-structure-decision-context-types";
+export {
+  buildMarketStructureContextTransition,
+} from "./market-structure/market-structure-context-transition";
+export {
+  assertNoForbiddenContextTransitionKeys,
+  assertNoForbiddenContextTransitionTokens,
+} from "./market-structure/market-structure-context-transition-forbidden";
+export type {
+  BuildMarketStructureContextTransitionInput,
+  ContextTransitionState,
+  MarketStructureContextTransition,
+} from "./market-structure/market-structure-context-transition-types";
+export {
+  MARKET_STRUCTURE_CONTEXT_TRANSITION_RULE_ID,
+  MARKET_STRUCTURE_CONTEXT_TRANSITION_SCHEMA_VERSION,
+} from "./market-structure/market-structure-context-transition-types";
+export {
+  buildMarketStructureTradePlanningContext,
+} from "./market-structure/market-structure-trade-planning-context";
+export {
+  assertNoForbiddenTradePlanningContextKeys,
+  assertNoForbiddenTradePlanningContextTokens,
+} from "./market-structure/market-structure-trade-planning-context-forbidden";
+export type {
+  BuildMarketStructureTradePlanningContextInput,
+  MarketStructureTradePlanningContext,
+  PlanningSide,
+  TradePlanningStatus,
+} from "./market-structure/market-structure-trade-planning-context-types";
+export {
+  buildMarketStructureEducationalStructuralChartAnnotation,
+} from "./market-structure/market-structure-educational-structural-chart-annotation";
+export {
+  assertNoForbiddenEducationalStructuralChartAnnotationKeys,
+  assertNoForbiddenEducationalStructuralChartAnnotationTokens,
+} from "./market-structure/market-structure-educational-structural-chart-annotation-forbidden";
+export type {
+  BuildMarketStructureEducationalStructuralChartAnnotationInput,
+  MarketStructureEducationalStructuralChartAnnotation,
+} from "./market-structure/market-structure-educational-structural-chart-annotation-types";
+export {
+  MARKET_STRUCTURE_EDUCATIONAL_STRUCTURAL_CHART_ANNOTATION_RULE_ID,
+  MARKET_STRUCTURE_EDUCATIONAL_STRUCTURAL_CHART_ANNOTATION_SCHEMA_VERSION,
+} from "./market-structure/market-structure-educational-structural-chart-annotation-types";
+export {
+  buildMarketStructureEducationalStructuralLevelOverlay,
+} from "./market-structure/market-structure-educational-structural-level-overlay";
+export {
+  assertNoForbiddenEducationalStructuralLevelOverlayKeys,
+  assertNoForbiddenEducationalStructuralLevelOverlayTokens,
+} from "./market-structure/market-structure-educational-structural-level-overlay-forbidden";
+export type {
+  BuildMarketStructureEducationalStructuralLevelOverlayInput,
+  MarketStructureEducationalStructuralLevelOverlay,
+} from "./market-structure/market-structure-educational-structural-level-overlay-types";
+export {
+  MARKET_STRUCTURE_EDUCATIONAL_STRUCTURAL_LEVEL_OVERLAY_RULE_ID,
+  MARKET_STRUCTURE_EDUCATIONAL_STRUCTURAL_LEVEL_OVERLAY_SCHEMA_VERSION,
+} from "./market-structure/market-structure-educational-structural-level-overlay-types";
+export {
+  buildMarketStructure4hParityValidationReport,
+  LIVE_UI_BINANCE_1H_LIMIT,
+} from "./market-structure/market-structure-4h-parity-validation";
+export {
+  assertNoForbidden4hParityValidationKeys,
+  assertNoForbidden4hParityValidationTokens,
+} from "./market-structure/market-structure-4h-parity-validation-forbidden";
+export type {
+  BuildMarketStructure4hParityValidationInput,
+  MarketStructure4hParityValidationReport,
+} from "./market-structure/market-structure-4h-parity-validation-types";
+export {
+  MARKET_STRUCTURE_4H_PARITY_VALIDATION_RULE_ID,
+  MARKET_STRUCTURE_4H_PARITY_VALIDATION_SCHEMA_VERSION,
+} from "./market-structure/market-structure-4h-parity-validation-types";
+export {
+  buildMarketStructureExtendedHistoryStabilityValidationReport,
+  BINANCE_FUTURES_KLINES_MAX_LIMIT,
+} from "./market-structure/market-structure-extended-history-stability-validation";
+export {
+  assertNoForbiddenExtendedHistoryStabilityValidationKeys,
+  assertNoForbiddenExtendedHistoryStabilityValidationTokens,
+} from "./market-structure/market-structure-extended-history-stability-validation-forbidden";
+export type {
+  BuildMarketStructureExtendedHistoryStabilityValidationInput,
+  MarketStructureExtendedHistoryStabilityValidationReport,
+  ExtendedHistoryStructureSnapshot,
+  HistoryStabilityStep,
+  HtfHighLowSourceKind,
+  ProductionHistoryRecommendation,
+} from "./market-structure/market-structure-extended-history-stability-validation-types";
+export {
+  MARKET_STRUCTURE_EXTENDED_HISTORY_STABILITY_VALIDATION_RULE_ID,
+  MARKET_STRUCTURE_EXTENDED_HISTORY_STABILITY_VALIDATION_SCHEMA_VERSION,
+  MSL29_FROZEN_EVALUATION_BAR_INDEX,
+} from "./market-structure/market-structure-extended-history-stability-validation-types";
+export {
+  buildMarketStructureLiveHistoryStructureValidationReport,
+} from "./market-structure/market-structure-live-history-structure-validation";
+export {
+  assertNoForbiddenLiveHistoryStructureValidationKeys,
+  assertNoForbiddenLiveHistoryStructureValidationTokens,
+} from "./market-structure/market-structure-live-history-structure-validation-forbidden";
+export type {
+  BuildMarketStructureLiveHistoryStructureValidationInput,
+  MarketStructureLiveHistoryStructureValidationReport,
+  LiveHistoryStructureSnapshot,
+  HistorySufficiency,
+  LiveHistoryProductionRecommendation,
+  LiveHistoryModeBars,
+} from "./market-structure/market-structure-live-history-structure-validation-types";
+export {
+  MARKET_STRUCTURE_LIVE_HISTORY_STRUCTURE_VALIDATION_RULE_ID,
+  MARKET_STRUCTURE_LIVE_HISTORY_STRUCTURE_VALIDATION_SCHEMA_VERSION,
+  MSL31_DEFAULT_EVALUATION_BAR_INDICES,
+} from "./market-structure/market-structure-live-history-structure-validation-types";
+export {
+  buildMarketStructureNative4hParityResearchReport,
+} from "./market-structure/market-structure-native-4h-parity-research";
+export {
+  assertNoForbiddenNative4hParityResearchKeys,
+  assertNoForbiddenNative4hParityResearchTokens,
+} from "./market-structure/market-structure-native-4h-parity-research-forbidden";
+export type {
+  BuildMarketStructureNative4hParityResearchInput,
+  MarketStructureNative4hParityResearchReport,
+  Native4hProductionRecommendation,
+  Native4hParityRootCause,
+  ParityFieldStatus,
+} from "./market-structure/market-structure-native-4h-parity-research-types";
+export {
+  MARKET_STRUCTURE_NATIVE_4H_PARITY_RESEARCH_RULE_ID,
+  MARKET_STRUCTURE_NATIVE_4H_PARITY_RESEARCH_SCHEMA_VERSION,
+} from "./market-structure/market-structure-native-4h-parity-research-types";
+export {
+  buildMarketStructureEducationalElliottFibonacciContext,
+} from "./market-structure/market-structure-educational-elliott-fibonacci-context";
+export {
+  assertNoForbiddenEducationalElliottFibonacciContextKeys,
+  assertNoForbiddenEducationalElliottFibonacciContextTokens,
+} from "./market-structure/market-structure-educational-elliott-fibonacci-context-forbidden";
+export type {
+  BuildMarketStructureEducationalElliottFibonacciContextInput,
+  MarketStructureEducationalElliottFibonacciContext,
+} from "./market-structure/market-structure-educational-elliott-fibonacci-context-types";
+export {
+  MARKET_STRUCTURE_EDUCATIONAL_ELLIOTT_FIBONACCI_CONTEXT_RULE_ID,
+  MARKET_STRUCTURE_EDUCATIONAL_ELLIOTT_FIBONACCI_CONTEXT_SCHEMA_VERSION,
+} from "./market-structure/market-structure-educational-elliott-fibonacci-context-types";
+export {
+  buildMarketStructureEducationalOhlcvWindow,
+} from "./market-structure/market-structure-educational-ohlcv-window";
+export {
+  assertNoForbiddenEducationalOhlcvWindowKeys,
+  assertNoForbiddenEducationalOhlcvWindowTokens,
+} from "./market-structure/market-structure-educational-ohlcv-window-forbidden";
+export type {
+  BuildMarketStructureEducationalOhlcvWindowInput,
+  EducationalOhlcvCandleRow,
+  MarketStructureEducationalOhlcvWindow,
+} from "./market-structure/market-structure-educational-ohlcv-window-types";
+export {
+  EDUCATIONAL_OHLCV_WINDOW_DEFAULT_SIZE,
+  EDUCATIONAL_OHLCV_WINDOW_TIMEFRAME,
+  MARKET_STRUCTURE_EDUCATIONAL_OHLCV_WINDOW_RULE_ID,
+  MARKET_STRUCTURE_EDUCATIONAL_OHLCV_WINDOW_SCHEMA_VERSION,
+} from "./market-structure/market-structure-educational-ohlcv-window-types";
+export {
+  buildMarketStructureStructuralNotificationContext,
+} from "./market-structure/market-structure-structural-notification-context";
+export {
+  assertNoForbiddenStructuralNotificationContextKeys,
+  assertNoForbiddenStructuralNotificationContextTokens,
+} from "./market-structure/market-structure-structural-notification-context-forbidden";
+export type {
+  BuildMarketStructureStructuralNotificationContextInput,
+  MarketStructureStructuralNotificationContext,
+  NotificationHistoryEntry,
+  StructuralNotificationState,
+} from "./market-structure/market-structure-structural-notification-context-types";
+export {
+  MARKET_STRUCTURE_STRUCTURAL_NOTIFICATION_CONTEXT_RULE_ID,
+  MARKET_STRUCTURE_STRUCTURAL_NOTIFICATION_CONTEXT_SCHEMA_VERSION,
+} from "./market-structure/market-structure-structural-notification-context-types";
+export {
+  buildMarketStructureStructuralAlertCandidateContext,
+} from "./market-structure/market-structure-structural-alert-candidate-context";
+export {
+  assertNoForbiddenStructuralAlertCandidateContextKeys,
+  assertNoForbiddenStructuralAlertCandidateContextTokens,
+} from "./market-structure/market-structure-structural-alert-candidate-context-forbidden";
+export type {
+  BuildMarketStructureStructuralAlertCandidateContextInput,
+  MarketStructureStructuralAlertCandidateContext,
+  AlertCandidateState,
+  AlertReasonCode,
+} from "./market-structure/market-structure-structural-alert-candidate-context-types";
+export {
+  MARKET_STRUCTURE_STRUCTURAL_ALERT_CANDIDATE_CONTEXT_RULE_ID,
+  MARKET_STRUCTURE_STRUCTURAL_ALERT_CANDIDATE_CONTEXT_SCHEMA_VERSION,
+} from "./market-structure/market-structure-structural-alert-candidate-context-types";
+export {
+  buildMarketStructureTradeDecisionReadinessContext,
+} from "./market-structure/market-structure-trade-decision-readiness-context";
+export {
+  assertNoForbiddenTradeDecisionReadinessContextKeys,
+  assertNoForbiddenTradeDecisionReadinessContextTokens,
+} from "./market-structure/market-structure-trade-decision-readiness-context-forbidden";
+export type {
+  BuildMarketStructureTradeDecisionReadinessContextInput,
+  MarketStructureTradeDecisionReadinessContext,
+  TradeDecisionReadinessState,
+} from "./market-structure/market-structure-trade-decision-readiness-context-types";
+export {
+  MARKET_STRUCTURE_TRADE_DECISION_READINESS_CONTEXT_RULE_ID,
+  MARKET_STRUCTURE_TRADE_DECISION_READINESS_CONTEXT_SCHEMA_VERSION,
+} from "./market-structure/market-structure-trade-decision-readiness-context-types";
+export {
+  buildMarketStructureStructuralReviewContext,
+} from "./market-structure/market-structure-structural-review-context";
+export {
+  assertNoForbiddenStructuralReviewContextKeys,
+  assertNoForbiddenStructuralReviewContextTokens,
+} from "./market-structure/market-structure-structural-review-context-forbidden";
+export type {
+  BuildMarketStructureStructuralReviewContextInput,
+  MarketStructureStructuralReviewContext,
+  StructuralReviewReasonCode,
+  StructuralReviewState,
+} from "./market-structure/market-structure-structural-review-context-types";
+export {
+  MARKET_STRUCTURE_STRUCTURAL_REVIEW_CONTEXT_RULE_ID,
+  MARKET_STRUCTURE_STRUCTURAL_REVIEW_CONTEXT_SCHEMA_VERSION,
+} from "./market-structure/market-structure-structural-review-context-types";
+export {
+  MARKET_STRUCTURE_TRADE_PLANNING_CONTEXT_RULE_ID,
+  MARKET_STRUCTURE_TRADE_PLANNING_CONTEXT_SCHEMA_VERSION,
+} from "./market-structure/market-structure-trade-planning-context-types";
+export {
   buildMarketStructureChartOverlayProjection,
   CHART_OVERLAY_PROJECTION_RULE_ID,
   cullStructureLabelMarkersForViewport,

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trade Journal · Binance Futures</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a222d;
+      --border: #2a3544;
+      --text: #e8edf4;
+      --muted: #8b98a8;
+      --accent: #5b9cf5;
+      --error: #f07178;
+      --warn: #e8b84a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1rem 1.25rem 2rem;
+    }
+    .tj-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .tj-header h1 { margin: 0; font-size: 1.35rem; flex: 1; }
+    .tj-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+    .tj-muted { color: var(--muted); font-size: 0.9rem; }
+    .tj-error { color: var(--error); }
+    .tj-warn { color: var(--warn); font-size: 0.9rem; }
+    .tj-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 0.65rem;
+      margin: 0.75rem 0;
+    }
+    .tj-full { grid-column: 1 / -1; }
+    label { display: flex; flex-direction: column; gap: 0.25rem; font-size: 0.85rem; }
+    input, select, textarea {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 0.4rem 0.5rem;
+    }
+    textarea { min-height: 4rem; }
+    button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.45rem 0.75rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .tj-link { background: transparent; border: none; color: var(--accent); text-decoration: underline; }
+    .tj-danger { border-color: #8b3a3a; color: #f07178; }
+    .tj-row { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
+    .tj-grid-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+    .tj-label { display: block; color: var(--muted); font-size: 0.75rem; }
+    .tj-table-wrap { overflow-x: auto; }
+    .tj-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    .tj-table th, .tj-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.4rem 0.35rem;
+      text-align: left;
+      white-space: nowrap;
+    }
+    .tj-row-selected { background: rgba(91, 156, 245, 0.12); }
+    .tj-auth { max-width: 420px; margin: 2rem auto; }
+    .tj-file input { font-size: 0.8rem; }
+    @media (max-width: 640px) {
+      .tj-table thead { display: none; }
+      .tj-table tr {
+        display: block;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+        padding: 0.5rem;
+      }
+      .tj-table td {
+        display: flex;
+        justify-content: space-between;
+        border: none;
+        white-space: normal;
+      }
+      .tj-table td::before {
+        content: attr(data-label);
+        color: var(--muted);
+        margin-right: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="tj-root"><p class="tj-muted">Yükleniyor…</p></div>
+  <!-- Opsiyonel yerel yapılandırma (gitignore); GitHub Pages için repo secret yerine Pages build veya manuel deploy -->
+  <script src="./trade-journal-config.js"></script>
+  <script type="module" src="./dist/wave/trade-journal-app.js"></script>
+</body>
+</html>

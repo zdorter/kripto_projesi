@@ -16,16 +16,18 @@
     "freeze:btcusdt-4h-native-research": "tsx scripts/freeze-btcusdt-4h-native-research-dataset.ts",
     "freeze:multisymbol-1h-research": "tsx scripts/freeze-multisymbol-1h-research-dataset.ts",
     "msl:historical-research": "tsx scripts/msl-historical-research.ts",
-    "msl:research-audit": "tsx scripts/msl-historical-research-audit.ts"
+    "msl:research-audit": "tsx scripts/msl-historical-research-audit.ts",
+    "msl:scenario-monitoring": "tsx scripts/msl-17-scenario-monitoring.ts"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.118.0",
     "ws": "^8.18.0"
   },
   "devDependencies": {
-    "typescript": "^5.5.4",
-    "tsx": "^4.19.2",
     "@types/node": "^20.14.9",
-    "@types/ws": "^8.5.10"
+    "@types/ws": "^8.5.10",
+    "tsx": "^4.19.2",
+    "typescript": "^5.5.4"
   },
   "allowScripts": {
     "esbuild@0.28.2": true

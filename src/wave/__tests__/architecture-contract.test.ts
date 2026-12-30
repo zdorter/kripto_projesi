@@ -991,6 +991,676 @@ describe("architecture contract", () => {
     });
   });
 
+  describe("DVN — 4H parity validation (MSL-29)", () => {
+    it("research diagnostic only; no fetch/detectSwings/scanner/trade engine", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-4h-parity-validation.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructure4hParityValidationReport"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("production-wave-scanner"));
+      assert.ok(!mod.includes("trade-evaluation"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+    });
+  });
+
+  describe("DVO — extended history stability validation (MSL-30)", () => {
+    it("research diagnostic only; no fetch/scanner/trade engine; does not change live BINANCE_LIMIT", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-extended-history-stability-validation.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureExtendedHistoryStabilityValidationReport"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("production-wave-scanner"));
+      assert.ok(!mod.includes("trade-evaluation"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-app.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("BINANCE_LIMIT = 500"));
+    });
+  });
+
+  describe("DVP — live history structure validation (MSL-31)", () => {
+    it("research diagnostic only; H500/H750/H1000; no fetch/scanner/trade engine", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-live-history-structure-validation.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureLiveHistoryStructureValidationReport"));
+      assert.ok(mod.includes("historyMode"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("production-wave-scanner"));
+      assert.ok(!mod.includes("trade-evaluation"));
+    });
+  });
+
+  describe("DVQ — native 4H parity research (MSL-32)", () => {
+    it("compose-only research; no fetch/scanner/trade engine; production stays derived", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-native-4h-parity-research.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureNative4hParityResearchReport"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("production-wave-scanner"));
+      assert.ok(!mod.includes("trade-evaluation"));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-app.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("DERIVED_1H_4H"));
+    });
+  });
+
+  describe("DWD — educational structure review readiness audit (MSL-45)", () => {
+    it("browser readiness audit compose-only; no wave readiness rebuild", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-readiness-audit.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildEducationalReadinessSymbolAudit"));
+      assert.ok(mod.includes("STRUCTURE REVIEW COMPLETE"));
+      assert.ok(!mod.includes("buildMarketStructureTradeDecisionReadinessContext"));
+      assert.ok(!mod.includes("detectSwings"));
+    });
+  });
+
+  describe("DWC — real market educational UI trial (MSL-44)", () => {
+    it("browser trial compose-only; live fetch stays in tests/scripts", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-real-market-educational-trial.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildRealMarketEducationalTrialReport"));
+      assert.ok(mod.includes("PRODUCTION_BINANCE_1H_LIMIT"));
+      assert.ok(!mod.includes("BinanceFuturesOhlcvProvider"));
+      assert.ok(!mod.includes("detectSwings"));
+    });
+  });
+
+  describe("DWB — educational scenario clarity (MSL-43)", () => {
+    it("browser scenario clarity compose-only; no wave scenario algorithm changes", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-scenario-clarity.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildEducationalScenarioClarityModel"));
+      assert.ok(mod.includes("buildEducationalScenarioReadingStepLines"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+    });
+  });
+
+  describe("DWA — educational chart reading audit (MSL-42)", () => {
+    it("browser audit compose-only; no wave read-model rebuild", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-chart-reading-audit.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildEducationalChartReadingAuditReport"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalStructuralLevelOverlay"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+    });
+  });
+
+  describe("DVZ — chart marker density (MSL-41)", () => {
+    it("browser display thinning only; projection/read-model untouched", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-chart-visual-hierarchy.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("thinRepresentativeStructureLabelMarkers"));
+      assert.ok(mod.includes("keepLatestShSlStructureMarkers"));
+      assert.ok(!mod.includes("buildMarketStructureChartOverlayProjection"));
+      assert.ok(!mod.includes("detectSwings"));
+    });
+  });
+
+  describe("DVY — chart visual hierarchy (MSL-40)", () => {
+    it("browser presentation-only; no wave MSL rebuild", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-chart-visual-hierarchy.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("filterOverlayLevelsForStructurePresentation"));
+      assert.ok(mod.includes("mapOverlayLevelsForChartTimeframe"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalStructuralLevelOverlay"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      const chart = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-chart.ts"),
+        "utf8"
+      );
+      assert.ok(chart.includes("filterOverlayLevelsForStructurePresentation"));
+    });
+  });
+
+  describe("DVX — educational UI mode consolidation (MSL-39)", () => {
+    it("browser-only master toggles; no wave MSL builders", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-mode-consolidation.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("resolveLegacyCheckboxPresetFromMasterModes"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurface"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      const html = fs.readFileSync(
+        path.join(process.cwd(), "market-structure-ui.html"),
+        "utf8"
+      );
+      assert.ok(html.includes("msl-ui-mode-structure"));
+      assert.ok(html.includes("msl-ui-mode-reading"));
+      const app = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-app.ts"),
+        "utf8"
+      );
+      assert.ok(app.includes("bindEducationalUiMasterModes"));
+    });
+  });
+
+  describe("DVW — trade decision readiness context (MSL-38)", () => {
+    it("compose-only; no fetch/detectSwings/upstream rebuild", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-trade-decision-readiness-context.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureTradeDecisionReadinessContext"));
+      assert.ok(mod.includes("structureReadableNotTradeReady"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("buildMarketStructureTradePlanningContext"));
+    });
+  });
+
+  describe("DVV — educational user validation (MSL-37)", () => {
+    it("real-world user audit compose-only; derived HTF; no fetch", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-educational-user-validation.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildEducationalUserValidationReport"));
+      assert.ok(mod.includes("DERIVED FROM 1H"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+    });
+  });
+
+  describe("DVU — educational reading workflow (MSL-36)", () => {
+    it("browser compose-only; no wave rebuild or fetch", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-reading-workflow.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildEducationalReadingWorkflowModel"));
+      assert.ok(mod.includes("EDUCATIONAL_READING_DISCLAIMER"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalStructuralChartAnnotation"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+    });
+  });
+
+  describe("DVT — educational chart clarity (MSL-35)", () => {
+    it("browser-only SH/SL chart augment; wave overlay builder untouched in module", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-structural-level-overlay.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("augmentSwingLevelsForChartDisplay"));
+      assert.ok(mod.includes("formatLocationBadgeText"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalStructuralLevelOverlay"));
+      assert.ok(!mod.includes("fetch("));
+    });
+  });
+
+  describe("DVS — educational real-chart validation (MSL-34)", () => {
+    it("audit compose-only; no fetch/detectSwings; production 500 derived HTF", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-educational-real-chart-validation.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildEducationalRealChartValidationReport"));
+      assert.ok(mod.includes("DERIVED_1H_4H"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("production-wave-scanner"));
+    });
+  });
+
+  describe("DVR — educational MTF visualization (MSL-33)", () => {
+    it("browser compose-only; no wave rebuild; derived HTF disclosure", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-mtf-visualization.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildEducationalMtfVisualizationModel"));
+      assert.ok(mod.includes("EDUCATIONAL_MTF_SEMANTIC_GUARDS"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalStructuralLevelOverlay"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(mod.includes("DERIVED FROM 1H"));
+      const html = fs.readFileSync(
+        path.join(process.cwd(), "market-structure-ui.html"),
+        "utf8"
+      );
+      assert.ok(html.includes("msl-edu-mtf-master"));
+      const app = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-app.ts"),
+        "utf8"
+      );
+      assert.ok(app.includes("renderEducationalMtfPanelHtml"));
+    });
+  });
+
+  describe("DVM — educational Elliott/Fibonacci context (MSL-28)", () => {
+    it("composes read-models only; no fetch/detectSwings/upstream builders", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-educational-elliott-fibonacci-context.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureEducationalElliottFibonacciContext"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalOhlcvWindow"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalStructuralLevelOverlay"));
+      const ui = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-elliott-fibonacci-context.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(!ui.includes("buildMarketStructureEducationalElliottFibonacciContext"));
+    });
+  });
+
+  describe("DVL — educational structural level overlay (MSL-27)", () => {
+    it("composes read-models only; no fetch/detectSwings/upstream builders", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-educational-structural-level-overlay.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureEducationalStructuralLevelOverlay"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalOhlcvWindow"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalStructuralChartAnnotation"));
+      const ui = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/browser/market-structure-ui-educational-structural-level-overlay.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(!ui.includes("buildMarketStructureEducationalStructuralLevelOverlay"));
+    });
+  });
+
+  describe("DVK — educational structural chart annotation (MSL-26)", () => {
+    it("composes read-models only; no fetch/detectSwings/upstream builders", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-educational-structural-chart-annotation.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureEducationalStructuralChartAnnotation"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("buildMarketStructureEducationalOhlcvWindow"));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-educational-structural-chart-annotation.ts"),
+        "utf8"
+      );
+      assert.ok(!ui.includes("buildMarketStructureEducationalStructuralChartAnnotation"));
+    });
+  });
+
+  describe("DVJ — educational OHLCV window (MSL-25)", () => {
+    it("slices closed 1H candles only; no fetch/detectSwings/MSL rebuild", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-educational-ohlcv-window.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureEducationalOhlcvWindow"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      const edu = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-education-presenter.ts"),
+        "utf8"
+      );
+      assert.ok(edu.includes("buildMarketStructureEducationalOhlcvWindow"));
+      assert.ok(!edu.includes("fetchBinanceFuturesKlines"));
+    });
+  });
+
+  describe("DVI — structural notification context (MSL-24)", () => {
+    it("composes MSL-23 read-model; no rebuild/fetch/scanner/detectSwings", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-structural-notification-context.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureStructuralNotificationContext"));
+      assert.ok(!mod.includes("buildMarketStructureStructuralAlertCandidateContext"));
+      assert.ok(!mod.includes("buildMarketStructureStructuralReviewContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-structural-notification-context.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("presentStructuralNotificationContextPanel"));
+      assert.ok(!ui.includes("buildMarketStructureStructuralNotificationContext"));
+      assert.ok(!ui.includes("TELEGRAM_BOT_TOKEN"));
+    });
+  });
+
+  describe("DVH — structural alert candidate context (MSL-23)", () => {
+    it("composes MSL-16–22 read-models; no rebuild/fetch/scanner/detectSwings", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-structural-alert-candidate-context.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureStructuralAlertCandidateContext"));
+      assert.ok(!mod.includes("buildMarketStructureStructuralReviewContext"));
+      assert.ok(!mod.includes("buildMarketStructureDecisionContext"));
+      assert.ok(!mod.includes("buildMarketStructureTradePlanningContext"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-structural-alert-candidate-context.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("presentStructuralAlertCandidateContextPanel"));
+      assert.ok(!ui.includes("buildMarketStructureStructuralAlertCandidateContext"));
+    });
+  });
+
+  describe("DVG — structural review context (MSL-22)", () => {
+    it("composes MSL-16–21 read-models; no rebuild/fetch/scanner/detectSwings", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-structural-review-context.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureStructuralReviewContext"));
+      assert.ok(!mod.includes("buildMarketStructureDecisionContext"));
+      assert.ok(!mod.includes("buildMarketStructureContextTransition"));
+      assert.ok(!mod.includes("buildMarketStructureTradePlanningContext"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("buildMarketStructureMarketLocationContext"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-structural-review-context.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("presentStructuralReviewContextPanel"));
+      assert.ok(!ui.includes("buildMarketStructureStructuralReviewContext"));
+    });
+  });
+
+  describe("DVF — trade planning context (MSL-21)", () => {
+    it("composes MSL-19/20 read-models; no rebuild/fetch/scanner/detectSwings", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-trade-planning-context.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureTradePlanningContext"));
+      assert.ok(!mod.includes("buildMarketStructureDecisionContext"));
+      assert.ok(!mod.includes("buildMarketStructureContextTransition"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-trade-planning-context.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("presentTradePlanningContextPanel"));
+      assert.ok(!ui.includes("buildMarketStructureTradePlanningContext"));
+    });
+  });
+
+  describe("DVE — structural context transition (MSL-20)", () => {
+    it("composes decision/timeline read-models; no rebuild/fetch/scanner/detectSwings", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-context-transition.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureContextTransition"));
+      assert.ok(!mod.includes("buildMarketStructureDecisionContext"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("buildMarketStructureMarketLocationContext"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-context-transition.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("presentContextTransitionPanel"));
+      assert.ok(!ui.includes("buildMarketStructureContextTransition"));
+    });
+  });
+
+  describe("DVD — structure decision context (MSL-19)", () => {
+    it("composes MSL-16/17B/18 read-models; no rebuild/fetch/scanner/detectSwings", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-decision-context.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureDecisionContext"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("buildMarketStructureMarketLocationContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("trade-evaluation"));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-decision-context.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("presentDecisionContextPanel"));
+      assert.ok(!ui.includes("buildMarketStructureDecisionContext"));
+      assert.ok(!ui.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+    });
+  });
+
+  describe("DVC — market location (MSL-18)", () => {
+    it("read-model on MSL-16 + 9F; no rebuild/fetch/scanner/detectSwings", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-market-location.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildMarketStructureMarketLocationContext"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("trade-evaluation"));
+    });
+  });
+
+  describe("DVB — scenario timeline (MSL-17B)", () => {
+    it("read-model on MSL-16 projection; no 9F rebuild/fetch/scanner", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(process.cwd(), "src/wave/market-structure/market-structure-scenario-timeline.ts"),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildScenarioTimelineReadModel"));
+      assert.ok(mod.includes("projectScenarioTimelineSnapshot"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("trade-evaluation"));
+      const ui = fs.readFileSync(
+        path.join(process.cwd(), "src/browser/market-structure-ui-scenario-timeline.ts"),
+        "utf8"
+      );
+      assert.ok(ui.includes("presentScenarioTimelinePanel"));
+      assert.ok(!ui.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!ui.includes("detectSwings"));
+    });
+  });
+
+  describe("DV — scenario monitoring (MSL-17A)", () => {
+    it("pure diff on MSL-16 read-model; no 9F/MSL-16 rebuild in monitoring module", async () => {
+      const fs = await import("node:fs");
+      const path = await import("node:path");
+      const mod = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/market-structure/market-structure-scenario-monitoring.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(mod.includes("buildScenarioMonitoringTimelineFromSnapshots"));
+      assert.ok(!mod.includes("buildMarketStructureDescriptiveConfluenceSurfaceContext"));
+      assert.ok(!mod.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!mod.includes("detectSwings"));
+      assert.ok(!mod.includes("fetch("));
+      assert.ok(!mod.includes("trade-evaluation"));
+      const batch = fs.readFileSync(
+        path.join(
+          process.cwd(),
+          "src/wave/msl-scenario-monitoring/msl-scenario-monitoring-research-batch.ts"
+        ),
+        "utf8"
+      );
+      assert.ok(batch.includes("buildMslScenarioMonitoringResearchBatch"));
+      assert.ok(batch.includes("buildMarketStructureScenarioInterpretationContext"));
+      assert.ok(!batch.includes("fetch("));
+      assert.ok(!batch.includes("trade-evaluation"));
+    });
+  });
+
   describe("DU — scenario interpretation (MSL-16)", () => {
     it("read-model on 9F only; no fetch/scanner/evaluator/9A–9E rebuild", async () => {
       const fs = await import("node:fs");

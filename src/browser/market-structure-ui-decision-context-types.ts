@@ -1,0 +1,30 @@
+export interface MarketStructureUiDecisionContextPanel {
+  disclaimer: string;
+  researchBanner: string;
+  htfTimeframeLabel: string;
+  htfTrend: string;
+  ltfTimeframeLabel: string;
+  ltfTrend: string;
+  structureAlignment: string;
+  primaryFamily: string;
+  primaryStatus: string;
+  alternativeFamily: string;
+  alternativeStatus: string;
+  marketLocationHtf: string;
+  marketLocationLtf: string;
+  locationComparison: string;
+  locationComparisonNote: string;
+  currentStructuralContext: readonly string[];
+  watchLines: readonly string[];
+  contextChangeLines: readonly string[];
+  primaryRequiredLines: readonly string[];
+  alternativeRequiredLines: readonly string[];
+  invalidationSummary: string;
+  latestChangeSummary: readonly string[];
+  timelineAvailability: string;
+  liquiditySummary: string;
+  liquidityNote: string;
+  structureCountsSummary: string;
+  headlineLines: readonly string[];
+  alternativePresent: boolean;
+}

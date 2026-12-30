@@ -4,5 +4,6 @@ coverage/
 *.log
 .env
 .env.*
+trade-journal-config.js
 validation-output/
 historical-measurement-output/

@@ -121,6 +121,52 @@
     #msl-chart-panel {
       margin-bottom: 1rem;
     }
+    .edu-struct-panel-host {
+      margin-top: 0.75rem;
+      width: 100%;
+      max-height: min(320px, 40vh);
+      overflow: auto;
+    }
+    .edu-struct-panel-host:empty {
+      display: none;
+      margin: 0;
+    }
+    .edu-struct-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #c5cdd8;
+    }
+    .edu-struct-title {
+      font-weight: 600;
+      margin: 6px 0 4px;
+      color: #9b87f5;
+    }
+    .edu-ann-line {
+      margin: 4px 0;
+      padding-left: 6px;
+    }
+    .edu-mtf-toolbar {
+      margin: 0.5rem 0 0.25rem;
+      font-size: 12px;
+    }
+    .edu-mtf-subtoggles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.85rem;
+      margin: 0.5rem 0 0.25rem;
+      padding-left: 0.25rem;
+    }
+    .edu-mtf-master-label {
+      font-weight: 600;
+    }
+    .edu-what-if {
+      margin: 0 0 8px 16px;
+      padding: 0;
+    }
     #msl-chart-wrap {
       position: relative;
       width: 100%;
@@ -148,10 +194,67 @@
       font-size: 0.82rem;
     }
     .chart-toolbar label { color: var(--muted); cursor: pointer; }
-    #msl-chart-status, #msl-chart-tooltip {
+    #msl-chart-status, #msl-chart-tooltip, #msl-candle-inspector {
       font-size: 0.78rem;
       font-family: ui-monospace, monospace;
       color: var(--muted);
+    }
+    #msl-candle-inspector {
+      white-space: pre-wrap;
+      margin-top: 0.35rem;
+      padding: 0.5rem 0.65rem;
+      background: rgba(0,0,0,0.25);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      min-height: 3rem;
+    }
+    .structure-table-wrap { overflow-x: auto; margin-top: 0.5rem; }
+    .structure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.75rem;
+      font-family: ui-monospace, monospace;
+    }
+    .structure-table th, .structure-table td {
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.35rem;
+      text-align: left;
+    }
+    .structure-table tbody tr { cursor: pointer; }
+    .structure-table tbody tr:hover { background: rgba(91, 156, 245, 0.08); }
+    .structure-row-selected { outline: 1px solid var(--accent); background: rgba(91, 156, 245, 0.12) !important; }
+    .structure-filter-bar { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; margin-top: 0.35rem; }
+    .structure-filter, .goto-structure-ref {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.2rem 0.45rem;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .structure-filter.active { border-color: var(--accent); color: var(--accent); }
+    details.structure-points > summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent);
+      list-style: disclosure-closed;
+    }
+    details.structure-points[open] > summary { list-style: disclosure-open; }
+    .msl-ui-master-modes {
+      margin: 0.5rem 0 0.35rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .msl-ui-master-modes label {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .msl-advanced-toggles summary {
+      color: var(--research);
+      font-size: 0.85rem;
+      margin: 0.35rem 0;
     }
   </style>
   <script src="https://unpkg.com/lightweight-charts@4.1.3/dist/lightweight-charts.standalone.production.js"></script>
@@ -175,10 +278,6 @@
     </select>
     <span class="muted">15M: NOT ESTABLISHED</span>
     <button type="button" id="msl-refresh">Refresh</button>
-    <label class="muted" for="replay-relations-toggle">
-      <input type="checkbox" id="replay-relations-toggle" />
-      Show replay relations (debug)
-    </label>
   </div>
 
   <div id="research-banner"></div>
@@ -186,29 +285,103 @@
   <div id="evaluation-line">Evaluation: —</div>
 
   <section class="panel" id="msl-chart-panel">
-    <h3>Chart · MSL overlay</h3>
-    <div class="chart-toolbar">
+    <h3>Chart · MSL overlay · Education</h3>
+    <div class="chart-toolbar msl-ui-master-modes">
+      <label><input type="checkbox" id="msl-ui-mode-structure" checked /> STRUCTURE</label>
+      <label><input type="checkbox" id="msl-ui-mode-reading" /> EDUCATIONAL READING MODE</label>
+      <label><input type="checkbox" id="msl-ui-mode-efi" /> ELLIOTT / FIBONACCI</label>
+      <label><input type="checkbox" id="msl-ui-mode-final-reading" /> FINAL READING FLOW</label>
+      <label><input type="checkbox" id="msl-ui-mode-advanced" /> ADVANCED / RESEARCH</label>
+      <p class="muted msl-master-mode-hint" style="flex-basis: 100%; margin: 0.25rem 0 0">
+        Daily use: <strong>STRUCTURE</strong> for chart levels ·
+        <strong>FINAL READING FLOW</strong> for step-by-step education ·
+        <strong>ELLIOTT / FIBONACCI</strong> for optional Fib context ·
+        <strong>ADVANCED</strong> for research toggles (not required for basic reading).
+      </p>
       <label for="chart-timeframe">Chart TF</label>
       <select id="chart-timeframe">
-        <option value="1H" selected>1H</option>
-        <option value="4H">4H</option>
+        <option value="1H">1H</option>
+        <option value="4H" selected>4H</option>
         <option value="15M">15M</option>
       </select>
-      <label><input type="checkbox" id="msl-vis-structure" checked /> Structure</label>
-      <label><input type="checkbox" id="msl-vis-internal" /> Internal labels</label>
-      <label><input type="checkbox" id="msl-vis-protected" checked /> Protected</label>
-      <label><input type="checkbox" id="msl-vis-break" checked /> BOS / CHoCH</label>
-      <label><input type="checkbox" id="msl-vis-liquidity" checked /> Liquidity</label>
-      <label><input type="checkbox" id="msl-vis-events" /> Liquidity Events</label>
-      <label><input type="checkbox" id="msl-vis-mss" /> MSS</label>
-      <label><input type="checkbox" id="msl-vis-htf" /> HTF Context</label>
     </div>
+    <details id="msl-ui-advanced-research" class="msl-advanced-toggles" style="display: none">
+      <summary>Legacy chart toggles (research / debug)</summary>
+      <div class="chart-toolbar">
+        <label><input type="checkbox" id="msl-education-mode" /> Education mode</label>
+        <label><input type="checkbox" id="msl-vis-structure" /> SH / SL</label>
+        <label><input type="checkbox" id="msl-vis-break" /> BOS / CHoCH</label>
+        <label><input type="checkbox" id="msl-vis-liquidity" /> Liquidity</label>
+        <label><input type="checkbox" id="msl-vis-events" /> Detailed event lines</label>
+        <label><input type="checkbox" id="msl-vis-protected" /> Debug / protected</label>
+        <label><input type="checkbox" id="msl-vis-internal" /> Internal labels</label>
+        <label><input type="checkbox" id="msl-vis-mss" /> MSS</label>
+        <label><input type="checkbox" id="msl-vis-htf" /> HTF context</label>
+        <label><input type="checkbox" id="msl-edu-annotations" /> Educational annotations</label>
+        <label><input type="checkbox" id="msl-edu-ann-structure" /> Structure</label>
+        <label><input type="checkbox" id="msl-edu-ann-scenarios" /> Scenarios</label>
+        <label><input type="checkbox" id="msl-edu-ann-watch" /> Watch notes</label>
+        <label><input type="checkbox" id="msl-edu-ann-htf-ltf" /> HTF/LTF</label>
+        <label><input type="checkbox" id="msl-edu-ann-location" /> Location</label>
+        <label><input type="checkbox" id="msl-edu-ann-review" /> Review</label>
+        <label><input type="checkbox" id="msl-edu-ann-timeline" /> Timeline</label>
+        <label><input type="checkbox" id="msl-edu-structure-overlay" /> Educational Structure Overlay</label>
+        <label><input type="checkbox" id="msl-edu-major-structure" /> Major Structure Levels</label>
+        <label><input type="checkbox" id="msl-edu-elliott-fib" /> Elliott / Fibonacci Context</label>
+        <label><input type="checkbox" id="msl-edu-ef-fib" /> Fibonacci</label>
+        <label><input type="checkbox" id="msl-edu-ef-elliott" /> Elliott</label>
+        <label><input type="checkbox" id="msl-edu-ef-elliott-labels" /> Elliott labels</label>
+        <label><input type="checkbox" id="msl-edu-ef-fib-levels" /> Fibonacci levels</label>
+        <label><input type="checkbox" id="msl-edu-ef-fib-0236" /> Fib 0.236 (optional)</label>
+        <label><input type="checkbox" id="msl-edu-ef-fib-0786" /> Fib 0.786 (optional)</label>
+        <label><input type="checkbox" id="msl-edu-ef-fib-1272" /> Fib 1.272 extension</label>
+        <label><input type="checkbox" id="msl-edu-ef-fib-1618" /> Fib 1.618 extension</label>
+        <label><input type="checkbox" id="msl-edu-ef-anchor" /> Anchor</label>
+        <label><input type="checkbox" id="msl-edu-ef-notes" /> Educational notes</label>
+        <label class="muted" for="replay-relations-toggle">
+          <input type="checkbox" id="replay-relations-toggle" />
+          Show replay relations (debug)
+        </label>
+      </div>
+      <input type="checkbox" id="msl-edu-reading-mode" hidden tabindex="-1" aria-hidden="true" />
+      <details class="edu-mtf-toolbar" id="msl-edu-mtf-details">
+        <summary>
+          <label class="edu-mtf-master-label">
+            <input type="checkbox" id="msl-edu-mtf-master" />
+            Educational Market Structure
+          </label>
+          <span class="muted">(research only)</span>
+        </summary>
+        <div class="edu-mtf-subtoggles">
+          <label><input type="checkbox" id="msl-edu-mtf-htf" /> HTF Levels</label>
+          <label><input type="checkbox" id="msl-edu-mtf-ltf" /> LTF Structure</label>
+          <label><input type="checkbox" id="msl-edu-mtf-labels" /> Structure Labels</label>
+          <label><input type="checkbox" id="msl-edu-mtf-bos-choch" /> BOS / CHoCH</label>
+          <label><input type="checkbox" id="msl-edu-mtf-protected" /> Protected Levels</label>
+          <label><input type="checkbox" id="msl-edu-mtf-major" /> Major Levels</label>
+          <label><input type="checkbox" id="msl-edu-mtf-location" /> Location</label>
+          <label><input type="checkbox" id="msl-edu-mtf-scenario" /> Scenario</label>
+          <label><input type="checkbox" id="msl-edu-mtf-transition" /> Transition</label>
+          <label><input type="checkbox" id="msl-edu-mtf-review" /> Review</label>
+          <label><input type="checkbox" id="msl-edu-mtf-planning" /> Planning</label>
+          <label><input type="checkbox" id="msl-edu-mtf-fib" /> Fibonacci</label>
+          <label><input type="checkbox" id="msl-edu-mtf-elliott" /> Elliott</label>
+        </div>
+      </details>
+    </details>
     <div id="msl-chart-wrap">
       <div id="msl-chart"></div>
       <div id="msl-chart-overlay"></div>
     </div>
+    <div id="msl-edu-mtf-panel" class="edu-struct-panel-host" aria-label="Educational structure explanation"></div>
+    <div id="msl-edu-reading-panel" class="edu-struct-panel-host" aria-label="Educational market structure reading workflow"></div>
+    <div id="msl-final-reading-panel" class="edu-struct-panel-host" aria-label="Final educational market structure reading flow"></div>
+    <div id="msl-edu-annotation-panel" class="edu-struct-panel-host" aria-label="Educational structural annotations"></div>
+    <div id="msl-edu-elliott-fib-panel" class="edu-struct-panel-host" aria-label="Educational Elliott Fibonacci"></div>
     <div id="msl-chart-status">—</div>
+    <div id="msl-candle-inspector">Hover a candle for OHLCV inspector.</div>
     <div id="msl-chart-tooltip"></div>
+    <div id="msl-structure-points-host"></div>
   </section>
 
   <div class="layout">
@@ -216,7 +389,7 @@
     <div id="msl-right-column"></div>
   </div>
 
-  <details class="panel" id="debug-section">
+  <details class="panel" id="debug-section" style="display: none">
     <summary>Research / Debug detail</summary>
     <div id="debug-detail"></div>
   </details>

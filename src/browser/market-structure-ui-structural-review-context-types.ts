@@ -1,0 +1,32 @@
+export interface MarketStructureUiStructuralReviewContextPanel {
+  disclaimer: string;
+  researchBanner: string;
+  state: string;
+  reviewRequired: boolean;
+  reviewPriority: string;
+  htfTrend: string;
+  ltfTrend: string;
+  primaryScenario: string;
+  primaryStatus: string;
+  alternativeScenario: string;
+  alternativeStatus: string;
+  whyReview: readonly string[];
+  whatChanged: readonly string[];
+  reviewTargets: readonly string[];
+  comparisonRows: readonly { field: string; previous: string; current: string }[];
+  previousHtf: string;
+  currentHtf: string;
+  previousLtf: string;
+  currentLtf: string;
+  previousPrimary: string;
+  currentPrimary: string;
+  previousLocation: string;
+  currentLocation: string;
+  previousCondition: string;
+  currentCondition: string;
+  reassessmentRequired: boolean;
+  reassessmentReason: string;
+  timelineAvailable: boolean;
+  reasons: readonly { code: string; label: string; description: string }[];
+  importantNote: string;
+}

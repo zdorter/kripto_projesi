@@ -13,6 +13,8 @@ await esbuild.build({
     "wave-scanner-page": "src/browser/wave-scanner-page.ts",
     "market-structure-ui-app": "src/browser/market-structure-ui-app.ts",
     "market-structure-ui-page": "src/browser/market-structure-ui-page.ts",
+    "opportunity-radar-app": "src/browser/opportunity-radar-app.ts",
+    "trade-journal-app": "src/browser/trade-journal-app.ts",
   },
   bundle: true,
   format: "esm",

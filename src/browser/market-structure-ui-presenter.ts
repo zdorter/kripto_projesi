@@ -12,6 +12,34 @@ import type { ProtectedLevelCandidate } from "../wave/market-structure/market-st
 import type { LiquidityStructureAssociation } from "../wave/market-structure/market-structure-liquidity-structure-association-types";
 import { buildMarketStructureScenarioInterpretationContext } from "../wave/market-structure/market-structure-scenario-interpretation";
 import type { MarketStructureScenarioInterpretation } from "../wave/market-structure/market-structure-scenario-interpretation-types";
+import { buildScenarioTimelineReadModel } from "../wave/market-structure/market-structure-scenario-timeline";
+import { presentScenarioTimelinePanel } from "./market-structure-ui-scenario-timeline";
+import { buildMarketStructureMarketLocationContext } from "../wave/market-structure/market-structure-market-location";
+import { presentMarketLocationPanel } from "./market-structure-ui-market-location";
+import { buildMarketStructureDecisionContext } from "../wave/market-structure/market-structure-decision-context";
+import type { MarketStructureDecisionContext } from "../wave/market-structure/market-structure-decision-context-types";
+import { presentDecisionContextPanel } from "./market-structure-ui-decision-context";
+import { buildMarketStructureContextTransition } from "../wave/market-structure/market-structure-context-transition";
+import { presentContextTransitionPanel } from "./market-structure-ui-context-transition";
+import { buildMarketStructureTradePlanningContext } from "../wave/market-structure/market-structure-trade-planning-context";
+import type { MarketStructureContextTransition } from "../wave/market-structure/market-structure-context-transition-types";
+import type { MarketStructureTradePlanningContext } from "../wave/market-structure/market-structure-trade-planning-context-types";
+import { presentTradePlanningContextPanel } from "./market-structure-ui-trade-planning-context";
+import { buildMarketStructureStructuralReviewContext } from "../wave/market-structure/market-structure-structural-review-context";
+import type { MarketStructureStructuralReviewContext } from "../wave/market-structure/market-structure-structural-review-context-types";
+import { presentStructuralReviewContextPanel } from "./market-structure-ui-structural-review-context";
+import { buildMarketStructureStructuralAlertCandidateContext } from "../wave/market-structure/market-structure-structural-alert-candidate-context";
+import { presentStructuralAlertCandidateContextPanel } from "./market-structure-ui-structural-alert-candidate-context";
+import { buildMarketStructureStructuralNotificationContext } from "../wave/market-structure/market-structure-structural-notification-context";
+import { buildMarketStructureTradeDecisionReadinessContext } from "../wave/market-structure/market-structure-trade-decision-readiness-context";
+import { presentTradeDecisionReadinessContextPanel } from "./market-structure-ui-trade-decision-readiness-context";
+import type { MarketStructureStructuralNotificationContext } from "../wave/market-structure/market-structure-structural-notification-context-types";
+import type { NotificationHistoryEntry } from "../wave/market-structure/market-structure-structural-notification-context-types";
+import { presentStructuralNotificationContextPanel } from "./market-structure-ui-structural-notification-context";
+import { buildMarketStructureEducationalOhlcvWindow } from "../wave/market-structure/market-structure-educational-ohlcv-window";
+import { buildMarketStructureEducationalStructuralChartAnnotation } from "../wave/market-structure/market-structure-educational-structural-chart-annotation";
+import { buildMarketStructureEducationalStructuralLevelOverlay } from "../wave/market-structure/market-structure-educational-structural-level-overlay";
+import { buildMarketStructureEducationalElliottFibonacciContext } from "../wave/market-structure/market-structure-educational-elliott-fibonacci-context";
 import {
   assertNoForbiddenTradingTokens,
   type MarketStructureUiCompactRow,
@@ -32,6 +60,14 @@ import {
 
 const DEMO_UNAVAILABLE_DEFAULT =
   "DEMO MSL data unavailable: 1H-aligned research fixture required";
+
+const lastDecisionContextBySymbol = new Map<string, MarketStructureDecisionContext>();
+const lastContextTransitionBySymbol = new Map<string, MarketStructureContextTransition>();
+const lastTradePlanningBySymbol = new Map<string, MarketStructureTradePlanningContext>();
+const lastStructuralReviewBySymbol = new Map<string, MarketStructureStructuralReviewContext>();
+const lastAlertFingerprintBySymbol = new Map<string, string>();
+const lastNotificationBySymbol = new Map<string, MarketStructureStructuralNotificationContext>();
+const notificationHistoryBySymbol = new Map<string, NotificationHistoryEntry[]>();
 
 const CORE_RESEARCH_DISCLAIMER =
   "Observational co-occurrence only. Not a trading signal, entry, exit, stop, target, or production rule.";
@@ -66,6 +102,10 @@ function presentScenarioCard(
   if (liq.eqlObservationCount > 0) {
     liqParts.push(`EQL ${liq.eqlObservationCount}`);
   }
+  const refLabel =
+    inv.status === "SINGLE_REFERENCE" && inv.referencePrice != null
+      ? `${inv.side === "PROTECTED_LOW" ? "SL" : inv.side === "PROTECTED_HIGH" ? "SH" : "REF"} ${formatPrice(inv.referencePrice)}`
+      : null;
   return {
     role,
     scenarioTypeLabel: formatScenarioTypeLabel(scenario.scenarioType),
@@ -76,6 +116,9 @@ function presentScenarioCard(
     requiredTransitions: scenario.requiredTransitions.map((t) => t.replace(/_/g, " ")),
     structuralInvalidationLabel: inv.status.replace(/_/g, " "),
     structuralInvalidationNote: inv.descriptiveNote,
+    structuralReferencePivotIndex:
+      inv.status === "SINGLE_REFERENCE" ? inv.pivotIndex : null,
+    structuralReferenceLabel: refLabel,
     liquiditySummary: liqParts.length ? liqParts.join(" · ") : "No BSL/SSL candidates counted at LTF",
     liquidityInteractionFamilies: [...liq.observedInteractionFamilies],
     interpretation: scenario.interpretation,
@@ -422,6 +465,19 @@ export function presentMarketStructureUiViewModel(
       tier1: null,
       tier2: null,
       scenarioInterpretation: null,
+      scenarioTimeline: null,
+      marketLocation: null,
+      structureDecisionContext: null,
+      contextTransition: null,
+      tradePlanningContext: null,
+      structuralReviewContext: null,
+      structuralAlertCandidateContext: null,
+      structuralNotificationContext: null,
+      tradeDecisionReadinessContext: null,
+      education: null,
+      educationalStructuralChartAnnotation: null,
+      educationalStructuralLevelOverlay: null,
+      educationalElliottFibonacciContext: null,
       unresolved: [],
       debugDetailLines: [],
       forbiddenTokenScan: { ok: true },
@@ -458,6 +514,171 @@ export function presentMarketStructureUiViewModel(
   const taxonomy = ctx.presentationTaxonomy;
 
   const scenarioInterpretation = presentScenarioInterpretationPanel(ctx);
+  const scenarioTimelineReadModel = buildScenarioTimelineReadModel({
+    snapshots: input.scenarioTimelineSnapshots ?? [],
+  });
+  const scenarioTimeline = presentScenarioTimelinePanel(scenarioTimelineReadModel);
+  const scenarioCtx = buildMarketStructureScenarioInterpretationContext({ surface: ctx });
+  const marketLocationCtx =
+    input.evaluationPrice != null && Number.isFinite(input.evaluationPrice)
+      ? buildMarketStructureMarketLocationContext({
+          scenarioInterpretation: scenarioCtx,
+          structureSurface: ctx,
+          evaluationPrice: input.evaluationPrice,
+          chartOverlaySource: input.chartOverlaySource ?? null,
+        })
+      : null;
+  const marketLocation = presentMarketLocationPanel(marketLocationCtx);
+  const previousDecisionContext =
+    input.previousDecisionContext ?? lastDecisionContextBySymbol.get(input.symbol) ?? null;
+  const decisionContextModel = buildMarketStructureDecisionContext({
+    scenarioInterpretation: scenarioCtx,
+    scenarioTimeline: scenarioTimelineReadModel,
+    marketLocation: marketLocationCtx,
+    structureSurface: ctx,
+  });
+  const structureDecisionContext = presentDecisionContextPanel(decisionContextModel);
+  const contextTransitionModel = buildMarketStructureContextTransition({
+    previousDecisionContext,
+    currentDecisionContext: decisionContextModel,
+    previousTimelineSnapshot: scenarioTimelineReadModel.previous,
+    currentTimelineSnapshot: scenarioTimelineReadModel.current,
+    scenarioInterpretation: scenarioCtx,
+  });
+  const contextTransition = presentContextTransitionPanel(contextTransitionModel);
+  const tradePlanningModel = buildMarketStructureTradePlanningContext({
+    decisionContext: decisionContextModel,
+    contextTransition: contextTransitionModel,
+    scenarioInterpretation: scenarioCtx,
+    marketLocation: marketLocationCtx,
+    structureSurface: ctx,
+    evaluationPrice: input.evaluationPrice ?? null,
+  });
+  const tradePlanningContext = presentTradePlanningContextPanel(tradePlanningModel);
+  const previousContextTransition = lastContextTransitionBySymbol.get(input.symbol) ?? null;
+  const previousTradePlanning = lastTradePlanningBySymbol.get(input.symbol) ?? null;
+  const structuralReviewModel = buildMarketStructureStructuralReviewContext({
+    previousDecisionContext,
+    currentDecisionContext: decisionContextModel,
+    previousContextTransition,
+    currentContextTransition: contextTransitionModel,
+    previousTradePlanningContext: previousTradePlanning,
+    currentTradePlanningContext: tradePlanningModel,
+    previousTimelineSnapshot: scenarioTimelineReadModel.previous,
+    currentTimelineSnapshot: scenarioTimelineReadModel.current,
+    scenarioInterpretation: scenarioCtx,
+    evaluationPrice: input.evaluationPrice ?? null,
+  });
+  const structuralReviewContext = presentStructuralReviewContextPanel(structuralReviewModel);
+  const previousStructuralReview = lastStructuralReviewBySymbol.get(input.symbol) ?? null;
+  const structuralAlertCandidateModel = buildMarketStructureStructuralAlertCandidateContext({
+    currentReviewContext: structuralReviewModel,
+    previousReviewContext: previousStructuralReview,
+    currentDecisionContext: decisionContextModel,
+    previousDecisionContext,
+    currentContextTransition: contextTransitionModel,
+    previousContextTransition,
+    currentTradePlanningContext: tradePlanningModel,
+    previousTradePlanningContext: previousTradePlanning,
+    currentTimelineSnapshot: scenarioTimelineReadModel.current,
+    previousTimelineSnapshot: scenarioTimelineReadModel.previous,
+    evaluationPrice: input.evaluationPrice ?? null,
+    symbol: input.symbol,
+    previousAlertFingerprint: lastAlertFingerprintBySymbol.get(input.symbol) ?? null,
+  });
+  const structuralAlertCandidateContext = presentStructuralAlertCandidateContextPanel(
+    structuralAlertCandidateModel
+  );
+  if (structuralAlertCandidateModel.deduplication.fingerprint) {
+    lastAlertFingerprintBySymbol.set(
+      input.symbol,
+      structuralAlertCandidateModel.deduplication.fingerprint
+    );
+  }
+  const structuralNotificationModel = buildMarketStructureStructuralNotificationContext({
+    alertCandidate: structuralAlertCandidateModel,
+    previousNotificationContext: lastNotificationBySymbol.get(input.symbol) ?? null,
+    notificationHistory: notificationHistoryBySymbol.get(input.symbol) ?? [],
+    symbol: input.symbol,
+    channel: "TELEGRAM",
+  });
+  const structuralNotificationContext = presentStructuralNotificationContextPanel(
+    structuralNotificationModel
+  );
+  lastNotificationBySymbol.set(input.symbol, structuralNotificationModel);
+  lastStructuralReviewBySymbol.set(input.symbol, structuralReviewModel);
+  lastDecisionContextBySymbol.set(input.symbol, decisionContextModel);
+  lastContextTransitionBySymbol.set(input.symbol, contextTransitionModel);
+  lastTradePlanningBySymbol.set(input.symbol, tradePlanningModel);
+
+  const evalBar = input.evaluationBarIndex ?? oneH?.evaluationBarIndex ?? 0;
+  const evalTs =
+    findSurface(ctx, "1H")?.researchMetadata.evaluationTimestamp ??
+    (oneH?.evaluationTimestampUtc
+      ? Date.parse(`${oneH.evaluationTimestampUtc.replace(" UTC", "")}Z`)
+      : null);
+  const educationalOhlcvWindow =
+    input.ltfCandles?.length && Number.isInteger(evalBar)
+      ? buildMarketStructureEducationalOhlcvWindow({
+          candles: input.ltfCandles,
+          evaluationBarIndex: evalBar,
+          symbol: input.symbol,
+          timeframeId: "1H",
+        })
+      : null;
+  const educationalOverlayInput = {
+    symbol: input.symbol,
+    evaluationBarIndex: evalBar,
+    evaluationPrice: input.evaluationPrice ?? null,
+    evaluationTime: Number.isFinite(evalTs) ? evalTs : null,
+    chartTimeframeId: "1H",
+    htfTimeframeId: "4H",
+    ltfTimeframeId: "1H",
+    structureSurface: ctx,
+    chartOverlaySource: input.chartOverlaySource ?? null,
+    scenarioInterpretation: scenarioCtx,
+    scenarioTimeline: scenarioTimelineReadModel,
+    marketLocation: marketLocationCtx,
+    decisionContext: decisionContextModel,
+    contextTransition: contextTransitionModel,
+    tradePlanning: tradePlanningModel,
+    structuralReview: structuralReviewModel,
+    structuralAlertCandidate: structuralAlertCandidateModel,
+    structuralNotification: structuralNotificationModel,
+    educationalOhlcvWindow,
+  };
+  const educationalStructuralChartAnnotation =
+    buildMarketStructureEducationalStructuralChartAnnotation(educationalOverlayInput);
+  const educationalStructuralLevelOverlay =
+    buildMarketStructureEducationalStructuralLevelOverlay(educationalOverlayInput);
+  const educationalElliottFibonacciContext = buildMarketStructureEducationalElliottFibonacciContext({
+    ...educationalOverlayInput,
+    educationalStructuralChartAnnotation,
+    educationalStructuralLevelOverlay,
+  });
+
+  const tradeDecisionReadinessModel = buildMarketStructureTradeDecisionReadinessContext({
+    symbol: input.symbol,
+    evaluationBarIndex: evalBar,
+    evaluationPrice: input.evaluationPrice ?? null,
+    decisionContext: decisionContextModel,
+    contextTransition: contextTransitionModel,
+    tradePlanningContext: tradePlanningModel,
+    structuralReviewContext: structuralReviewModel,
+    structuralAlertCandidateContext: structuralAlertCandidateModel,
+    structuralNotificationContext: structuralNotificationModel,
+    scenarioInterpretation: scenarioCtx,
+    scenarioTimeline: scenarioTimelineReadModel,
+    marketLocation: marketLocationCtx,
+    structureSurface: ctx,
+    educationalOhlcvWindow,
+    educationalStructuralChartAnnotation,
+    educationalStructuralLevelOverlay,
+    educationalElliottFibonacciContext,
+  });
+  const tradeDecisionReadinessContext = presentTradeDecisionReadinessContextPanel(
+    tradeDecisionReadinessModel
+  );
 
   const tier1: MarketStructureUiTier1Presentation = {
     timeframeCards: {
@@ -466,6 +687,15 @@ export function presentMarketStructureUiViewModel(
     },
     mtfSummary: mtf ? presentMtfTier1(mtf) : null,
     scenarioInterpretation,
+    scenarioTimeline,
+    marketLocation,
+    structureDecisionContext,
+    contextTransition,
+    tradePlanningContext,
+    structuralReviewContext,
+    structuralAlertCandidateContext,
+    structuralNotificationContext,
+    tradeDecisionReadinessContext,
     coreLimitations: [...taxonomy.coreLimitations],
     coreResearchDisclaimer: CORE_RESEARCH_DISCLAIMER,
     unresolved,
@@ -505,6 +735,19 @@ export function presentMarketStructureUiViewModel(
     tier1,
     tier2,
     scenarioInterpretation,
+    scenarioTimeline,
+    marketLocation,
+    structureDecisionContext,
+    contextTransition,
+    tradePlanningContext,
+    structuralReviewContext,
+    structuralAlertCandidateContext,
+    structuralNotificationContext,
+    tradeDecisionReadinessContext,
+    education: null,
+    educationalStructuralChartAnnotation,
+    educationalStructuralLevelOverlay,
+    educationalElliottFibonacciContext,
     unresolved,
     debugDetailLines,
     forbiddenTokenScan: { ok: true },
@@ -513,4 +756,11 @@ export function presentMarketStructureUiViewModel(
   const json = JSON.stringify(vm);
   assertNoForbiddenTradingTokens(json);
   return vm;
+}
+
+export function attachEducationPanelToViewModel(
+  vm: MarketStructureUiViewModel,
+  education: import("./market-structure-ui-education-types").MarketStructureUiEducationPanel | null
+): MarketStructureUiViewModel {
+  return { ...vm, education };
 }

@@ -1,4 +1,21 @@
 import type { MarketStructureDescriptiveConfluenceSurfaceContext } from "../wave/market-structure/market-structure-descriptive-confluence-surface-types";
+import type { MarketStructureUiEducationPanel } from "./market-structure-ui-education-types";
+import type { MarketStructureEducationalStructuralChartAnnotation } from "../wave/market-structure/market-structure-educational-structural-chart-annotation-types";
+import type { MarketStructureEducationalStructuralLevelOverlay } from "../wave/market-structure/market-structure-educational-structural-level-overlay-types";
+import type { MarketStructureEducationalElliottFibonacciContext } from "../wave/market-structure/market-structure-educational-elliott-fibonacci-context-types";
+import type { Candle } from "../wave/types";
+import type { MarketStructureUiScenarioTimelinePanel } from "./market-structure-ui-scenario-timeline-types";
+import type { MarketStructureUiMarketLocationPanel } from "./market-structure-ui-market-location-types";
+import type { MarketStructureUiDecisionContextPanel } from "./market-structure-ui-decision-context-types";
+import type { MarketStructureUiContextTransitionPanel } from "./market-structure-ui-context-transition-types";
+import type { MarketStructureUiTradePlanningContextPanel } from "./market-structure-ui-trade-planning-context-types";
+import type { MarketStructureUiStructuralReviewContextPanel } from "./market-structure-ui-structural-review-context-types";
+import type { MarketStructureUiStructuralAlertCandidateContextPanel } from "./market-structure-ui-structural-alert-candidate-context-types";
+import type { MarketStructureUiStructuralNotificationContextPanel } from "./market-structure-ui-structural-notification-context-types";
+import type { MarketStructureUiTradeDecisionReadinessPanel } from "./market-structure-ui-trade-decision-readiness-context-types";
+import type { MarketStructureDecisionContext } from "../wave/market-structure/market-structure-decision-context-types";
+import type { MarketStructureChartOverlaySourceV1 } from "../wave/market-structure/market-structure-chart-overlay-types";
+import type { ScenarioTimelineSnapshotV1 } from "../wave/market-structure/market-structure-scenario-timeline-types";
 import type {
   ConfluenceSurfacePresentationTaxonomy,
   NativeHtfResearchPresentationStatus,
@@ -165,6 +182,8 @@ export interface MarketStructureUiScenarioCard {
   requiredTransitions: readonly string[];
   structuralInvalidationLabel: string;
   structuralInvalidationNote: string;
+  structuralReferencePivotIndex: number | null;
+  structuralReferenceLabel: string | null;
   liquiditySummary: string;
   liquidityInteractionFamilies: readonly string[];
   interpretation: string;
@@ -187,6 +206,15 @@ export interface MarketStructureUiTier1Presentation {
   };
   mtfSummary: MarketStructureUiMtfTier1Summary | null;
   scenarioInterpretation: MarketStructureUiScenarioInterpretationPanel | null;
+  scenarioTimeline: MarketStructureUiScenarioTimelinePanel | null;
+  marketLocation: MarketStructureUiMarketLocationPanel | null;
+  structureDecisionContext: MarketStructureUiDecisionContextPanel | null;
+  contextTransition: MarketStructureUiContextTransitionPanel | null;
+  tradePlanningContext: MarketStructureUiTradePlanningContextPanel | null;
+  structuralReviewContext: MarketStructureUiStructuralReviewContextPanel | null;
+  structuralAlertCandidateContext: MarketStructureUiStructuralAlertCandidateContextPanel | null;
+  structuralNotificationContext: MarketStructureUiStructuralNotificationContextPanel | null;
+  tradeDecisionReadinessContext: MarketStructureUiTradeDecisionReadinessPanel | null;
   coreLimitations: readonly string[];
   coreResearchDisclaimer: string;
   unresolved: readonly MarketStructureUiUnresolvedRow[];
@@ -233,6 +261,19 @@ export interface MarketStructureUiViewModel {
   tier1: MarketStructureUiTier1Presentation | null;
   tier2: MarketStructureUiTier2Presentation | null;
   scenarioInterpretation: MarketStructureUiScenarioInterpretationPanel | null;
+  scenarioTimeline: MarketStructureUiScenarioTimelinePanel | null;
+  marketLocation: MarketStructureUiMarketLocationPanel | null;
+  structureDecisionContext: MarketStructureUiDecisionContextPanel | null;
+  contextTransition: MarketStructureUiContextTransitionPanel | null;
+  tradePlanningContext: MarketStructureUiTradePlanningContextPanel | null;
+  structuralReviewContext: MarketStructureUiStructuralReviewContextPanel | null;
+  structuralAlertCandidateContext: MarketStructureUiStructuralAlertCandidateContextPanel | null;
+  structuralNotificationContext: MarketStructureUiStructuralNotificationContextPanel | null;
+  tradeDecisionReadinessContext: MarketStructureUiTradeDecisionReadinessPanel | null;
+  education: MarketStructureUiEducationPanel | null;
+  educationalStructuralChartAnnotation: MarketStructureEducationalStructuralChartAnnotation | null;
+  educationalStructuralLevelOverlay: MarketStructureEducationalStructuralLevelOverlay | null;
+  educationalElliottFibonacciContext: MarketStructureEducationalElliottFibonacciContext | null;
   unresolved: readonly MarketStructureUiUnresolvedRow[];
   debugDetailLines: readonly string[];
   forbiddenTokenScan: { ok: true };
@@ -246,6 +287,14 @@ export interface PresentMarketStructureUiInput {
   demoUnavailableMessage?: string | null;
   errorMessage?: string | null;
   includeReplayRelations?: boolean;
+  /** MSL-17B: ascending snapshots; built outside presenter (app / research). */
+  scenarioTimelineSnapshots?: readonly ScenarioTimelineSnapshotV1[];
+  evaluationPrice?: number | null;
+  chartOverlaySource?: MarketStructureChartOverlaySourceV1 | null;
+  /** Optional override for MSL-20 previous decision context (research). */
+  previousDecisionContext?: MarketStructureDecisionContext | null;
+  ltfCandles?: readonly Candle[];
+  evaluationBarIndex?: number;
 }
 
 export function assertNoForbiddenTradingTokens(payload: string): void {
